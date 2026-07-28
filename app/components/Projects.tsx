@@ -7,6 +7,13 @@ import { useRef } from "react";
 
 const projects = [
   {
+    title: "CineTrack",
+    desc: "",
+    image: "/projects/CineTrack.png",
+    live: "https://cinetrack-pro.vercel.app",
+    github: "https://github.com/merupeshpradhan/CineTrack",
+  },
+  {
     title: "Chronos Engine (Timer)",
     desc: "A futuristic dark theme Stopwatch + Timer application with animated circular progress indicators.",
     image: "/projects/StopwatchTimer.png",
