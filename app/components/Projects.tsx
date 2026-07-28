@@ -8,7 +8,7 @@ import { useRef } from "react";
 const projects = [
   {
     title: "CineTrack",
-    desc: "",
+    desc: "A modern full-stack movie watchlist app built with Next.js, Prisma, PostgreSQL, Better Auth, and Cloudinary. Users can search movies, create personal watchlists, manage favorites, and securely sign in with Google or email.",
     image: "/projects/CineTrack.png",
     live: "https://cinetrack-pro.vercel.app",
     github: "https://github.com/merupeshpradhan/CineTrack",
