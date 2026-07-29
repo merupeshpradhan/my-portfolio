@@ -20,7 +20,13 @@ export default function ProjectCard({
   github,
 }: Props) {
   return (
-    <motion.div className="w-[240px] sm:w-[280px] lg:w-[350px] bg-[#05050a]/40 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden group hover:border-cyan-500/20 transition-all duration-300 shadow-2xl shrink-0 flex flex-col justify-between">
+    <motion.div 
+    className="w-[240px] sm:w-[280px] lg:w-[350px] bg-[#05050a]/40 
+              backdrop-blur-md border border-white/5 rounded-2xl 
+              overflow-hidden group hover:border-cyan-500/20 
+              transition-all duration-300 shadow-2xl shrink-0 flex 
+              flex-col justify-between"
+    >
       <div>
         {/* Aspect Ratio Locked Image Box */}
         <div className="relative w-full h-40 sm:h-48 lg:h-56 overflow-hidden bg-white/5">
