@@ -129,7 +129,7 @@ https://merupeshpradhan.vercel.app
 https://github.com/merupeshpradhan
 
 🔗 LinkedIn:
-Add your LinkedIn profile here
+https://www.linkedin.com/in/merupeshpradhan
 
 ---
 
