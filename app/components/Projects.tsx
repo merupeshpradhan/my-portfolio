@@ -8,14 +8,14 @@ const featuredProjects = [
   {
     title: "NoteSpace",
     desc: "AI-powered note-taking and productivity platform with Google OAuth, Gemini AI integration, and multi-database support.",
-    image: "/projects/Notespace.png",
+    image: "/projects/NoteSpace.png",
     live: "",
     github: "https://github.com/merupeshpradhan",
   },
   {
     title: "CineTrack",
     desc: "Movie and TV show tracking app with Prisma ORM, Neon PostgreSQL, Cloudinary media storage, and Nodemailer OTP auth.",
-    image: "/projects/Cinetrack.png",
+    image: "/projects/CineTrack.png",
     live: "https://cinetrack-pro.vercel.app",
     github: "https://github.com/merupeshpradhan",
   },
