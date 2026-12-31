@@ -1,11 +1,34 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, wrap } from "framer-motion";
-
 import ProjectCard from "./ProjectCard";
-import { useRef } from "react";
 
-const projects = [
+const featuredProjects = [
+  {
+    title: "NoteSpace",
+    desc: "AI-powered note-taking and productivity platform with Google OAuth, Gemini AI integration, and multi-database support.",
+    image: "/projects/notespace.png",
+    live: "",
+    github: "https://github.com/merupeshpradhan",
+  },
+  {
+    title: "CineTrack",
+    desc: "Movie and TV show tracking app with Prisma ORM, Neon PostgreSQL, Cloudinary media storage, and Nodemailer OTP auth.",
+    image: "/projects/cinetrack.png",
+    live: "https://cinetrack-pro.vercel.app",
+    github: "https://github.com/merupeshpradhan",
+  },
+  {
+    title: "Pic-Note",
+    desc: "Full-stack social media web application using React, Next.js, Node.js, Express, PostgreSQL, Prisma ORM, and Cloudinary.",
+    image: "/projects/picnote.png",
+    live: "",
+    github: "https://github.com/merupeshpradhan",
+  },
+];
+
+const otherProjects = [
   {
     title: "Chronos Engine (Timer)",
     desc: "A futuristic dark theme Stopwatch + Timer application with animated circular progress indicators.",
@@ -37,89 +60,87 @@ const projects = [
 ];
 
 export default function Projects() {
+  const [viewMode, setViewMode] = useState<"grid" | "marquee">("grid");
   const trackRef = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0);
   const isDragging = useRef(false);
   const isHovered = useRef(false);
 
-  // Triple the array to create a seamless loop structure
-  const endlessProjects = [...projects, ...projects, ...projects];
+  const endlessProjects = [
+    ...otherProjects,
+    ...otherProjects,
+    ...otherProjects,
+  ];
 
   useAnimationFrame(() => {
-    // Stop the auto-movement if the user drags or hovers
-    if (isDragging.current || isHovered.current) return;
+    if (viewMode !== "marquee" || isDragging.current || isHovered.current) {
+      return;
+    }
 
     if (trackRef.current) {
-      const totalWidth = trackRef.current.scrollWidth;
-      const baseWidth = totalWidth / 3;
+      const baseWidth = trackRef.current.scrollWidth / 3;
+      if (baseWidth <= 0) return;
 
-      // Continuous auto slow-crawl movement
-      let currentX = x.get() - 1.1;
-
-      // Mathematically wraps values seamlessly between -baseWidth and 0
-      const wrappedX = wrap(-baseWidth, 0, currentX);
-      x.set(wrappedX);
+      const nextX = wrap(-baseWidth, 0, x.get() - 0.9);
+      x.set(nextX);
     }
   });
 
-  // Central loop engine that forces position bounds
-  const enforceLoopBounds = () => {
-    if (trackRef.current) {
-      const totalWidth = trackRef.current.scrollWidth;
-      const baseWidth = totalWidth / 3;
-      const currentX = x.get();
+  const handleDragEnd = () => {
+    isDragging.current = false;
+    if (!trackRef.current) return;
 
-      // Lock the value inside the middle repetition window
-      const wrappedDragX = wrap(-baseWidth * 2, -baseWidth, currentX);
-      x.set(wrappedDragX);
-    }
+    const baseWidth = trackRef.current.scrollWidth / 3;
+    if (baseWidth <= 0) return;
+
+    x.set(wrap(-baseWidth, 0, x.get()));
   };
 
   return (
     <section
       id="projects"
-      className="py-10 sm:py-28 overflow-hidden text-white relative z-10 w-full"
+      className="py-16 sm:py-28 overflow-hidden text-white relative z-10 w-full"
     >
       <div className="max-w-6xl mx-auto px-6">
-        {/* Header section */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+        {/* Header + View Switcher */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight bg-linear-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
             Featured Projects
           </h2>
           <div className="w-12 h-1 bg-cyan-400 mx-auto mt-4 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.6)]" />
+
+          <div className="inline-flex mt-8 p-1 rounded-xl bg-white/5 border border-white/10">
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
+                viewMode === "grid"
+                  ? "bg-cyan-500 text-slate-950"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              Featured
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("marquee")}
+              className={`px-4 py-1.5 rounded-lg text-xs font-bold transition ${
+                viewMode === "marquee"
+                  ? "bg-cyan-500 text-slate-950"
+                  : "text-gray-300 hover:text-white"
+              }`}
+            >
+              More Projects
+            </button>
+          </div>
         </div>
 
-        {/* Outer view container window */}
-        <div
-          className="overflow-hidden relative w-full cursor-grab active:cursor-grabbing select-none [mask-image:linear-gradient(to_right,transparent,white_15%,white_85%,transparent)]"
-          onMouseEnter={() => {
-            isHovered.current = true;
-          }}
-          onMouseLeave={() => {
-            isHovered.current = false;
-          }}
-        >
-          {/* Truly Unlimited Moving Track */}
-          <motion.div
-            ref={trackRef}
-            style={{ x }}
-            drag="x"
-            onDragStart={() => {
-              isDragging.current = true;
-            }}
-            onDrag={enforceLoopBounds}
-            onDragEnd={() => {
-              isDragging.current = false;
-            }}
-            // This event catches fast momentum glides so they don't break the layout loop
-            onUpdate={enforceLoopBounds}
-            dragTransition={{ power: 0.05, timeConstant: 300 }}
-            className="flex gap-6 sm:gap-8 py-4 w-max pr-6 sm:pr-8"
-          >
-            {endlessProjects.map((project, index) => (
+        {viewMode === "grid" ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+            {featuredProjects.map((project) => (
               <ProjectCard
-                key={index}
+                key={project.title}
                 title={project.title}
                 desc={project.desc}
                 image={project.image}
@@ -127,8 +148,42 @@ export default function Projects() {
                 github={project.github}
               />
             ))}
-          </motion.div>
-        </div>
+          </div>
+        ) : (
+          <div
+            className="overflow-hidden relative w-full cursor-grab active:cursor-grabbing select-none mask-[linear-gradient(to_right,transparent,white_10%,white_90%,transparent)]"
+            onMouseEnter={() => {
+              isHovered.current = true;
+            }}
+            onMouseLeave={() => {
+              isHovered.current = false;
+            }}
+          >
+            <motion.div
+              ref={trackRef}
+              style={{ x }}
+              drag="x"
+              onDragStart={() => {
+                isDragging.current = true;
+              }}
+              onDragEnd={handleDragEnd}
+              dragTransition={{ power: 0.05, timeConstant: 300 }}
+              className="flex items-stretch gap-6 sm:gap-8 py-4 w-max pr-6 sm:pr-8"
+            >
+              {endlessProjects.map((project, index) => (
+                <ProjectCard
+                  key={`${project.title}-${index}`}
+                  title={project.title}
+                  desc={project.desc}
+                  image={project.image}
+                  live={project.live}
+                  github={project.github}
+                  className="w-65 sm:w-75 lg:w-[320px] shrink-0"
+                />
+              ))}
+            </motion.div>
+          </div>
+        )}
       </div>
     </section>
   );

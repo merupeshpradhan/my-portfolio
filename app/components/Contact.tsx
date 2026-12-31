@@ -1,32 +1,31 @@
 "use client";
 
+import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
 export default function Contact() {
-  const onSubmit = async (event: any) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isSubmitting) return;
 
-    const form = event.target;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
-    // VALIDATION
     if (!name) {
       toast.error("Please enter your name");
       return;
     }
 
-    if (!email) {
-      toast.error("Please enter your email");
-      return;
-    }
-
-    if (!/\S+@\S+\.\S+/.test(email)) {
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
       toast.error("Please enter a valid email");
       return;
     }
@@ -36,15 +35,14 @@ export default function Contact() {
       return;
     }
 
-    // LOADING TOAST
-    toast.loading("Sending message...", {
-      id: "contact",
-    });
+    const accessKey =
+      process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
+      "43ba2bb9-140f-46a7-9e3e-91b1cee20c0b";
 
-    // FORM DATA
-    const formData = new FormData(form);
+    formData.append("access_key", accessKey);
 
-    formData.append("access_key", "43ba2bb9-140f-46a7-9e3e-91b1cee20c0b");
+    setIsSubmitting(true);
+    toast.loading("Sending message...", { id: "contact" });
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -55,33 +53,29 @@ export default function Contact() {
       const data = await response.json();
 
       if (data.success) {
-        toast.success("Message sent successfully 🚀", {
-          id: "contact",
-        });
-
+        toast.success("Message sent successfully 🚀", { id: "contact" });
         form.reset();
       } else {
-        toast.error("Something went wrong ❌", {
-          id: "contact",
-        });
+        toast.error("Something went wrong ❌", { id: "contact" });
       }
-    } catch (error) {
-      toast.error("Network error ❌", {
-        id: "contact",
-      });
+    } catch {
+      toast.error("Network error ❌", { id: "contact" });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <section
       id="contact"
-      className="py-10 sm:py-28 px-4 sm:px-8 lg:px-16 max-w-4xl mx-auto relative z-10 w-full"
+      className="py-16 sm:py-28 px-4 sm:px-8 lg:px-16 max-w-4xl mx-auto relative z-10 w-full"
     >
       {/* SECTION TITLE */}
       <div className="text-center mb-12 sm:mb-16">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
         >
@@ -92,18 +86,20 @@ export default function Contact() {
 
         <motion.p
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-gray-400 mt-5 text-sm sm:text-base font-medium max-w-md mx-auto leading-relaxed"
         >
-          Let's connect and build something amazing together 🚀
+          Let&apos;s connect and build something amazing together 🚀
         </motion.p>
       </div>
 
       {/* SOCIAL BUTTONS */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.3 }}
         className="flex items-center justify-center gap-4 sm:gap-6 mb-16"
       >
@@ -111,6 +107,7 @@ export default function Contact() {
           href="https://github.com/merupeshpradhan"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="GitHub"
           className="p-4 rounded-2xl bg-[#05050a]/40 backdrop-blur-md border border-white/5 hover:border-cyan-500/30 text-gray-400 hover:text-cyan-400 hover:scale-110 transition-all duration-300 shadow-xl"
         >
           <FaGithub size={24} />
@@ -120,6 +117,7 @@ export default function Contact() {
           href="https://www.linkedin.com/in/merupeshpradhan"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn"
           className="p-4 rounded-2xl bg-[#05050a]/40 backdrop-blur-md border border-white/5 hover:border-indigo-500/30 text-gray-400 hover:text-indigo-400 hover:scale-110 transition-all duration-300 shadow-xl"
         >
           <FaLinkedin size={24} />
@@ -129,6 +127,7 @@ export default function Contact() {
           href="https://x.com/RUPESHP94337497"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="X (Twitter)"
           className="p-4 rounded-2xl bg-[#05050a]/40 backdrop-blur-md border border-white/5 hover:border-fuchsia-500/30 text-gray-400 hover:text-fuchsia-400 hover:scale-110 transition-all duration-300 shadow-xl"
         >
           <FaXTwitter size={24} />
@@ -138,7 +137,8 @@ export default function Contact() {
       {/* CONTACT FORM */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ duration: 0.8, delay: 0.4 }}
         className="p-6 sm:p-10 rounded-2xl bg-[#05050a]/40 backdrop-blur-md border border-white/5 shadow-2xl relative overflow-hidden group w-full"
       >
@@ -155,14 +155,14 @@ export default function Contact() {
               type="text"
               name="name"
               placeholder="Your Name"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
             />
 
             <input
               type="email"
               name="email"
               placeholder="Your Email"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all"
             />
           </div>
 
@@ -171,16 +171,17 @@ export default function Contact() {
             name="message"
             placeholder="Your Message"
             rows={6}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all resize-none"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-cyan-400/50 focus:bg-white/10 transition-all resize-none"
           />
 
           {/* SUBMIT BUTTON */}
           <div className="flex justify-end pt-2">
             <button
               type="submit"
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-black font-black px-8 py-4 rounded-xl text-xs sm:text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.3)] cursor-pointer"
+              disabled={isSubmitting}
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white text-black font-black px-8 py-4 rounded-xl text-xs sm:text-sm tracking-wide transition-all shadow-[0_0_25px_rgba(255,255,255,0.15)] hover:bg-cyan-400 hover:shadow-[0_0_25px_rgba(34,211,238,0.3)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
-              Send Message
+              {isSubmitting ? "Sending..." : "Send Message"}
               <FaPaperPlane className="text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
