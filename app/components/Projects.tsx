@@ -30,6 +30,13 @@ const featuredProjects = [
 
 const otherProjects = [
   {
+    title: "CineTrack",
+    desc: "A modern full-stack movie watchlist app built with Next.js, Prisma, PostgreSQL, Better Auth, and Cloudinary. Users can search movies, create personal watchlists, manage favorites, and securely sign in with Google or email.",
+    image: "/projects/CineTrack.png",
+    live: "https://cinetrack-pro.vercel.app",
+    github: "https://github.com/merupeshpradhan/CineTrack",
+  },
+  {
     title: "Chronos Engine (Timer)",
     desc: "A futuristic dark theme Stopwatch + Timer application with animated circular progress indicators.",
     image: "/projects/StopwatchTimer.png",
