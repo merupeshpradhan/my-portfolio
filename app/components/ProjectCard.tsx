@@ -22,17 +22,8 @@ export default function ProjectCard({
   className = "",
 }: Props) {
   return (
-<<<<<<< HEAD
     <motion.div
-      className={`w-full max-w-85 mx-auto h-full self-stretch bg-[#05050a]/40 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden group hover:border-cyan-500/20 transition-all duration-300 shadow-2xl flex flex-col justify-between ${className}`}
-=======
-    <motion.div 
-    className="w-[240px] sm:w-[280px] lg:w-[350px] bg-[#05050a]/40 
-              backdrop-blur-md border border-white/5 rounded-2xl 
-              overflow-hidden group hover:border-cyan-500/20 
-              transition-all duration-300 shadow-2xl shrink-0 flex 
-              flex-col justify-between"
->>>>>>> f1a4b74761f30b512d06d045803580dc292e04d5
+      className={`w-full max-w-[340px] mx-auto h-full self-stretch bg-[#05050a]/40 backdrop-blur-md border border-white/5 rounded-2xl overflow-hidden group hover:border-cyan-500/20 transition-all duration-300 shadow-2xl flex flex-col justify-between ${className}`}
     >
       <div>
         {/* Compact Fixed-Height Image Box */}
