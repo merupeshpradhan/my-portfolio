@@ -11,14 +11,14 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#05050a]/40 backdrop-blur-md border-t border-white/5 relative z-10">
       {/* Top Neon Accent */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-cyan-500/40 to-transparent" />
 
       <div className="max-w-6xl mx-auto px-6 py-8 sm:px-12 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Left: Brand */}
         <div className="text-center md:text-left">
           <a
             href="#"
-            className="text-base font-black tracking-widest bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]"
+            className="text-base font-black tracking-widest bg-linear-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent drop-shadow-[0_0_10px_rgba(34,211,238,0.3)]"
           >
             RUPESH PRADHAN
           </a>
