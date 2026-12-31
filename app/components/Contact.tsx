@@ -2,7 +2,13 @@
 
 import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaPaperPlane } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaPaperPlane,
+  FaEnvelope,
+  FaFileDownload,
+} from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
@@ -68,7 +74,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-28 px-4 sm:px-8 lg:px-16 max-w-4xl mx-auto relative z-10 w-full"
+      className="py-16 sm:py-28 px-4 sm:px-8 lg:px-16 max-w-4xl mx-auto relative z-10 w-full scroll-mt-24"
     >
       {/* SECTION TITLE */}
       <div className="text-center mb-12 sm:mb-16">
@@ -77,7 +83,7 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-5xl font-black tracking-tight bg-linear-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
+          className="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent"
         >
           Contact Me
         </motion.h2>
@@ -95,13 +101,13 @@ export default function Contact() {
         </motion.p>
       </div>
 
-      {/* SOCIAL BUTTONS */}
+      {/* SOCIAL + RESUME BUTTONS */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.3 }}
-        className="flex items-center justify-center gap-4 sm:gap-6 mb-16"
+        className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mb-6"
       >
         <a
           href="https://github.com/merupeshpradhan"
@@ -131,6 +137,37 @@ export default function Contact() {
           className="p-4 rounded-2xl bg-[#05050a]/40 backdrop-blur-md border border-white/5 hover:border-fuchsia-500/30 text-gray-400 hover:text-fuchsia-400 hover:scale-110 transition-all duration-300 shadow-xl"
         >
           <FaXTwitter size={24} />
+        </a>
+
+        <a
+          href="/Rupesh_Pradhan_FullStack_Developer_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+          aria-label="Download Resume"
+          className="inline-flex items-center gap-2 px-5 py-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-cyan-400/50 text-xs font-bold uppercase tracking-wider text-white hover:text-cyan-400 hover:scale-105 transition-all duration-300 shadow-xl"
+        >
+          <FaFileDownload size={18} />
+          Resume
+        </a>
+      </motion.div>
+
+      {/* DIRECT EMAIL TEXT */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: 0.35 }}
+        className="text-center mb-12"
+      >
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=merupeshpradhan@gmail.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-gray-300 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors font-medium"
+        >
+          <FaEnvelope className="text-xs text-cyan-400" />
+          merupeshpradhan@gmail.com
         </a>
       </motion.div>
 
