@@ -34,7 +34,6 @@ https://merupeshpradhan.vercel.app
 
 # 📸 Preview
 
-![Portfolio Preview](https://github.com/user-attachments/assets/50841277-b522-462f-942c-9fe3d77ff9a0)
 ![Portfolio Preview](https://github.com/user-attachments/assets/0824015d-9321-4ca4-b52a-4d32ed852940)
 ---
 
